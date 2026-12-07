@@ -1,0 +1,13 @@
+{{define "content"}}
+<section class="card status-card">
+  <div class="status-icon ok">✓</div>
+  <h1>今日已填写</h1>
+  <p class="lead">「{{.Form.Title}}」在 {{.Today}} 已有提交记录。</p>
+  <p class="muted">继续提交会追加一条新记录，旧数据会保留；之后可按日期取最新一条。</p>
+  <p class="progress-text">进度：第 {{.Index}} / {{.Total}} 个表单</p>
+  <div class="actions center">
+    <a class="btn primary" href="{{.NextURL}}">跳转到待办</a>
+    <a class="btn" href="{{.EditURL}}">修改此表单</a>
+  </div>
+</section>
+{{end}}

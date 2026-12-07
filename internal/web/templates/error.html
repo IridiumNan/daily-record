@@ -1,0 +1,11 @@
+{{define "content"}}
+<section class="card status-card">
+  <p class="error-code">{{.Status}}</p>
+  <h1>{{.Heading}}</h1>
+  <p class="lead">{{.Message}}</p>
+  <div class="actions center">
+    <a class="btn primary" href="/">返回今日待办</a>
+    <a class="btn ghost" href="/forms">表单管理</a>
+  </div>
+</section>
+{{end}}

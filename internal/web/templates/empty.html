@@ -1,0 +1,12 @@
+{{define "content"}}
+<section class="card status-card">
+  <div class="status-icon">＋</div>
+  <h1>还没有进行中的表单</h1>
+  <p class="lead">先创建一个表单，再回来完成今天的记录。</p>
+  <p class="muted">{{.Today}}</p>
+  <div class="actions center">
+    <a class="btn primary" href="/forms/new">创建表单</a>
+    <a class="btn ghost" href="/forms">表单管理</a>
+  </div>
+</section>
+{{end}}

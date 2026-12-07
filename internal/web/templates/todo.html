@@ -1,0 +1,20 @@
+{{define "content"}}
+<section class="card">
+  <div class="progress">
+    <span>{{.Today}}</span>
+    <span>第 {{.Index}} / {{.Total}} 个表单</span>
+  </div>
+  <h1>{{.Form.Title}}</h1>
+  {{if .IsEditMode}}<p class="notice">修改模式：提交后会追加一条新记录，之前的记录不会被改动。</p>{{end}}
+  {{if .Error}}<div class="alert" role="alert">{{.Error}}</div>{{end}}
+  <form method="post" action="{{.Action}}" class="form-body">
+    <input type="hidden" name="_form_id" value="{{.Form.ID}}">
+    {{if .IsEditMode}}<input type="hidden" name="_mode" value="edit">{{end}}
+    {{.FormBody}}
+    <div class="actions">
+      <button type="submit" class="btn primary">{{if .HasNext}}保存并进入下一个表单{{else}}提交{{end}}</button>
+      <a class="btn ghost" href="/forms">取消</a>
+    </div>
+  </form>
+</section>
+{{end}}

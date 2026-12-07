@@ -1,0 +1,36 @@
+[
+  {
+    "id": "daily_energy_output_track_20261207",
+    "title": "daily_energy_output_track",
+    "status": "active",
+    "order": 0,
+    "created_at": "2026-12-07T10:54:44+08:00",
+    "fields": [
+      {
+        "key": "field_1",
+        "label": "energy",
+        "type": "rating"
+      },
+      {
+        "key": "field_2",
+        "label": "tiredness",
+        "type": "rating"
+      },
+      {
+        "key": "field_3",
+        "label": "consentration",
+        "type": "rating"
+      },
+      {
+        "key": "field_4",
+        "label": "output",
+        "type": "rating"
+      },
+      {
+        "key": "field_5",
+        "label": "output_record",
+        "type": "text"
+      }
+    ]
+  }
+]
