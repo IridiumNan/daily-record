@@ -1,0 +1,73 @@
+{{define "content"}}
+<div class="page-head">
+  <div>
+    <h1>表单管理</h1>
+    <p class="muted">{{.Today}} · 共 {{.Total}} 个表单</p>
+  </div>
+  <div class="toolbar">
+    <a class="btn primary" href="/forms/new">新建表单</a>
+    <a class="btn" href="/export/all.zip">下载全部 CSV（ZIP）</a>
+  </div>
+</div>
+
+<section class="panel">
+  <h2 class="section-title">进行中 <span class="count">{{len .ActiveRows}}</span></h2>
+  {{if .ActiveRows}}
+  <div class="form-list">
+    {{range .ActiveRows}}
+    <article class="form-row">
+      <div class="form-main">
+        <h3>{{.Form.Title}}</h3>
+        <p class="meta"><code>{{.Form.ID}}</code> · 创建于 {{date .Form.CreatedAt}}</p>
+        <div class="chips">
+          {{range .Form.Fields}}<span class="chip">{{.Label}} · {{typeLabel .Type}}</span>{{end}}
+        </div>
+      </div>
+      <div class="form-side">
+        {{if .SubmittedToday}}<span class="badge ok">今日已填</span>{{else}}<span class="badge">今日未填</span>{{end}}
+        <div class="form-actions">
+          <a class="btn small" href="/todo/{{.Index}}">填写</a>
+          <a class="btn small ghost" href="/export/{{.Form.ID}}.csv">CSV</a>
+          <form method="post" action="/forms/{{.Form.ID}}/archive">
+            <button type="submit" class="btn small ghost">归档</button>
+          </form>
+        </div>
+      </div>
+    </article>
+    {{end}}
+  </div>
+  {{else}}
+  <p class="muted">还没有进行中的表单。<a href="/forms/new">创建一个</a>。</p>
+  {{end}}
+</section>
+
+<section class="panel">
+  <h2 class="section-title">已归档 <span class="count">{{len .ArchivedRows}}</span></h2>
+  {{if .ArchivedRows}}
+  <div class="form-list">
+    {{range .ArchivedRows}}
+    <article class="form-row archived">
+      <div class="form-main">
+        <h3>{{.Form.Title}}</h3>
+        <p class="meta"><code>{{.Form.ID}}</code> · 创建于 {{date .Form.CreatedAt}}</p>
+        <div class="chips">
+          {{range .Form.Fields}}<span class="chip">{{.Label}} · {{typeLabel .Type}}</span>{{end}}
+        </div>
+      </div>
+      <div class="form-side">
+        <span class="badge">已归档</span>
+        <div class="form-actions">
+          <a class="btn small ghost" href="/export/{{.Form.ID}}.csv">CSV</a>
+          <form method="post" action="/forms/{{.Form.ID}}/archive">
+            <button type="submit" class="btn small ghost">取消归档</button>
+          </form>
+        </div>
+      </div>
+    </article>
+    {{end}}
+  </div>
+  {{else}}
+  <p class="muted">没有已归档的表单。</p>
+  {{end}}
+</section>
+{{end}}

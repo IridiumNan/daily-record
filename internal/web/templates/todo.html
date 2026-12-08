@@ -1,0 +1,51 @@
+{{define "content"}}
+<section class="card">
+  <div class="progress">
+    <span>{{.Today}}</span>
+    <span>第 {{.Index}} / {{.Total}} 个表单</span>
+  </div>
+  <h1>{{.Form.Title}}</h1>
+  {{if .IsEditMode}}<p class="notice">修改模式：提交后会追加一条新记录，之前的记录不会被改动。</p>{{end}}
+  {{if .Error}}<div class="alert" role="alert">{{.Error}}</div>{{end}}
+  {{if .ShowPrevious}}
+  {{with .Previous}}
+  <details class="previous" open>
+    <summary class="previous-head">
+      <span class="previous-title">上次填写</span>
+      <span class="previous-when">{{.Date}}{{if .Time}} {{.Time}}{{end}}</span>
+    </summary>
+    <div class="previous-body">
+      <dl class="previous-list">
+        {{range .Items}}
+        <div class="previous-item">
+          <dt>{{.Label}}</dt>
+          <dd>
+            {{if .IsRating}}
+              {{if .Rating}}
+              <span class="previous-score">{{.Rating}}<span class="previous-max"> / 10</span></span>
+              <progress class="previous-bar" value="{{.Rating}}" max="10" aria-label="上次评分 {{.Rating}} 分（满分 10 分）">{{.Rating}}</progress>
+              {{else}}<span class="previous-empty">（空）</span>{{end}}
+            {{else if .Text}}<span class="previous-text">{{.Text}}</span>
+            {{else}}<span class="previous-empty">（空）</span>{{end}}
+          </dd>
+        </div>
+        {{end}}
+      </dl>
+      <p class="previous-note">仅作参照，不会自动填入下面的表单。</p>
+    </div>
+  </details>
+  {{else}}
+  <p class="previous-none">还没有历史记录，本次提交后会作为下次填写的参照。</p>
+  {{end}}
+  {{end}}
+  <form method="post" action="{{.Action}}" class="form-body">
+    <input type="hidden" name="_form_id" value="{{.Form.ID}}">
+    {{if .IsEditMode}}<input type="hidden" name="_mode" value="edit">{{end}}
+    {{.FormBody}}
+    <div class="actions">
+      <button type="submit" class="btn primary">{{if .HasNext}}保存并进入下一个表单{{else}}提交{{end}}</button>
+      <a class="btn ghost" href="/forms">取消</a>
+    </div>
+  </form>
+</section>
+{{end}}

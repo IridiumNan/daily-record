@@ -1,0 +1,10 @@
+# Runtime data (forms.json + CSV records)
+/data/
+
+# Build output
+/daily-record
+/daily-record.exe
+*.test
+
+# Editor / OS noise
+.DS_Store

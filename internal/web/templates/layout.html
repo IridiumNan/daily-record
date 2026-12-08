@@ -1,0 +1,25 @@
+{{define "layout"}}<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.PageTitle}} · 每日记录</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">每日记录</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/"{{if eq .Nav "todo"}} class="active" aria-current="page"{{end}}>今日待办</a>
+      <a href="/forms"{{if eq .Nav "forms"}} class="active" aria-current="page"{{end}}>表单管理</a>
+      <a href="/forms/new"{{if eq .Nav "new"}} class="active" aria-current="page"{{end}}>新建表单</a>
+    </nav>
+  </header>
+  <main class="container">
+    {{template "content" .}}
+  </main>
+  <footer class="footer">数据保存在本机 · 追加写不覆盖历史记录</footer>
+  {{block "scripts" .}}{{end}}
+</body>
+</html>{{end}}
